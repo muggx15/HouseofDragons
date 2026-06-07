@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>House of the Dragon Trivia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{font-size:16px;}
+body{background:#0d0d0d;min-height:100vh;padding:1rem;background-image:radial-gradient(ellipse at top,#1a0a00 0%,#0d0d0d 70%);}
+#game{max-width:600px;margin:0 auto;font-family:'Crimson Text',Georgia,serif;}
+.hotd-header{text-align:center;margin-bottom:1.25rem;padding:1.5rem 1.25rem 1.25rem;background:#1a0500;border-radius:14px;border:1px solid #5c1a00;border-bottom:3px solid #c0392b;}
+.hotd-logo{font-family:'Cinzel',serif;font-size:10px;color:#8b2500;letter-spacing:.2em;text-transform:uppercase;margin-bottom:3px;}
+.hotd-title{font-family:'Cinzel',serif;font-size:22px;color:#e8c97a;line-height:1.2;margin-bottom:2px;}
+.hotd-subtitle{font-size:12px;color:#8a6a3a;font-style:italic;}
+.fire-line{width:50px;height:2px;background:linear-gradient(90deg,transparent,#c0392b,transparent);margin:8px auto 0;}
+.dragon-card{background:#100800;border:1px solid #3d1500;border-radius:14px;padding:1.25rem;margin-bottom:1rem;border-left:3px solid #c0392b;}
+.scoreboard{display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap;}
+.score-card{flex:1;min-width:80px;background:#1a0500;border-radius:10px;padding:8px 10px;text-align:center;border:1px solid #3d1500;}
+.score-label{font-size:10px;color:#8a6a3a;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1px;font-family:'Cinzel',serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.score-val{font-size:22px;font-weight:600;color:#e8c97a;font-family:'Cinzel',serif;line-height:1.1;}
+.score-sub{font-size:9px;color:#8b2500;letter-spacing:.04em;}
+.q-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:6px;}
+.q-num{font-size:12px;color:#6b5030;font-style:italic;}
+.badge-row{display:flex;gap:5px;align-items:center;flex-wrap:wrap;}
+.q-faction{font-size:10px;padding:3px 9px;border-radius:8px;letter-spacing:.05em;font-family:'Cinzel',serif;}
+.faction-blacks{background:#0d1a2e;color:#4a7ab5;border:1px solid #2a4a7a;}
+.faction-greens{background:#0d1a0d;color:#4a8a4a;border:1px solid #2a5a2a;}
+.faction-all{background:#1a0d00;color:#c8902a;border:1px solid #5c3a00;}
+.diff-badge{font-size:10px;padding:3px 8px;border-radius:6px;letter-spacing:.04em;font-family:'Cinzel',serif;}
+.diff-easy{background:#0d1a0d;color:#4a8a4a;border:1px solid #2a5a2a;}
+.diff-medium{background:#1a0d00;color:#c8902a;border:1px solid #5c3a00;}
+.diff-hard{background:#1a0000;color:#c0392b;border:1px solid #5c0000;}
+.q-text{font-size:16px;color:#d4b896;line-height:1.6;margin-bottom:1.1rem;font-family:'Crimson Text',Georgia,serif;}
+.timer-wrap{margin-bottom:1rem;}
+.timer-bar-wrap{height:5px;background:#1a0a00;border-radius:99px;overflow:hidden;margin-bottom:4px;border:1px solid #3d1500;}
+.timer-bar{height:100%;border-radius:99px;transition:width 1s linear,background .5s;}
+.timer-count{font-size:12px;color:#6b5030;text-align:right;font-family:'Cinzel',serif;}
+.answer-area{border-top:1px dashed #3d1500;padding-top:1.1rem;}
+.answer-label{font-size:10px;color:#8b2500;margin-bottom:5px;letter-spacing:.15em;text-transform:uppercase;font-family:'Cinzel',serif;}
+.answer-text{font-size:15px;color:#e8c97a;min-height:26px;transition:filter .4s;font-family:'Crimson Text',Georgia,serif;line-height:1.5;}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.75rem;}
+/* Base touch-safe button */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  font-family:'Crimson Text',Georgia,serif;
+  font-size:15px;
+  padding:14px 18px;
+  border-radius:10px;
+  border:1px solid #3d1500;
+  background:#100800;
+  color:#c8a06a;
+  min-height:52px;
+  touch-action:manipulation;
+  -webkit-user-select:none;
+  user-select:none;
+  text-align:center;
+  line-height:1.2;
+  transition:opacity .15s;
+  -webkit-appearance:none;
+  appearance:none;
+}
+.btn:active{opacity:.7;}
+.btn-primary{background:#5c1a00;color:#e8c97a;border-color:#8b2500;font-family:'Cinzel',serif;font-size:13px;letter-spacing:.06em;}
+.btn-success{background:#0d1a0d;color:#5aaa5a;border-color:#2a5a2a;}
+.btn-both{background:#1a1400;color:#c8a02a;border-color:#5c4400;}
+.btn-danger{background:#1a0000;color:#c0392b;border-color:#5c0000;}
+.btn-ghost{background:transparent;color:#6b5030;border-color:#2a1500;font-size:13px;min-height:44px;padding:10px 14px;font-family:'Cinzel',serif;letter-spacing:.04em;}
+.btn-add{background:#1a0d00;color:#c8902a;border-color:#5c3a00;font-family:'Cinzel',serif;font-size:13px;letter-spacing:.05em;width:100%;margin-bottom:12px;min-height:48px;}
+.btn-diff{font-size:12px;padding:10px 14px;border-radius:99px;font-family:'Cinzel',serif;min-height:44px;background:#100800;color:#6b5030;border-color:#2a1500;}
+.btn-diff.on-easy{background:#0d1a0d;color:#4a8a4a;border-color:#2a5a2a;}
+.btn-diff.on-medium{background:#1a0d00;color:#c8902a;border-color:#5c3a00;}
+.btn-diff.on-hard{background:#1a0000;color:#c0392b;border-color:#5c0000;}
+.btn-full{width:100%;}
+.hidden{display:none !important;}
+.dragon-input{width:100%;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid #3d1500;background:#0d0600;color:#d4b896;margin-bottom:8px;font-family:'Crimson Text',Georgia,serif;min-height:48px;-webkit-appearance:none;appearance:none;}
+.dragon-input:focus{outline:none;border-color:#8b2500;}
+.dragon-input::placeholder{color:#5c3a20;}
+.setup-label{font-size:13px;color:#8a6a3a;margin-bottom:6px;font-style:italic;}
+.memo-strip{font-size:12px;color:#4a2a10;text-align:center;margin-top:8px;font-style:italic;}
+.player-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;}
+.player-row .dragon-input{margin-bottom:0;flex:1;}
+.remove-btn{display:inline-flex;align-items:center;justify-content:center;background:#1a0000;border:1px solid #5c0000;color:#c0392b;border-radius:10px;font-size:20px;min-width:48px;min-height:48px;cursor:pointer;touch-action:manipulation;flex-shrink:0;-webkit-user-select:none;user-select:none;}
+.remove-btn:active{opacity:.6;}
+.season-dropdown{position:relative;margin-bottom:12px;}
+.season-toggle{width:100%;font-size:15px;padding:12px 14px;border-radius:10px;border:1px solid #3d1500;background:#0d0600;color:#c8a06a;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:'Crimson Text',Georgia,serif;min-height:52px;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-appearance:none;appearance:none;}
+.season-toggle:active{opacity:.7;}
+.season-panel{background:#100800;border:1px solid #3d1500;border-radius:10px;overflow:hidden;margin-top:4px;position:absolute;width:100%;z-index:200;box-shadow:0 6px 24px rgba(0,0,0,.9);}
+.season-option{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;font-size:15px;color:#c8a06a;border-bottom:1px solid #1a0a00;font-family:'Crimson Text',Georgia,serif;min-height:52px;touch-action:manipulation;}
+.season-option:active{background:#1a0d00;}
+.season-option:last-child{border-bottom:none;}
+.season-option input[type=checkbox]{width:20px;height:20px;cursor:pointer;flex-shrink:0;accent-color:#c0392b;}
+.season-divider{height:1px;background:#3d1500;}
+.how-overlay{background:#0d0600;border:1px solid #3d1500;border-radius:14px;padding:1.5rem;margin-bottom:1rem;}
+.how-overlay h3{font-family:'Cinzel',serif;font-size:15px;color:#e8c97a;margin-bottom:.9rem;letter-spacing:.08em;}
+.how-overlay li{font-size:14px;line-height:1.9;color:#a88a6a;font-family:'Crimson Text',Georgia,serif;}
+.how-overlay ul{padding-left:1.2rem;margin-bottom:.75rem;}
+.end-screen{text-align:center;padding:.5rem 0;}
+.end-title{font-family:'Cinzel',serif;font-size:20px;color:#e8c97a;margin-bottom:6px;}
+.end-sub{font-size:14px;color:#8a6a3a;margin-bottom:1.25rem;font-style:italic;}
+.final-scores{display:flex;gap:10px;justify-content:center;margin-bottom:1.25rem;flex-wrap:wrap;}
+.final-score{background:#1a0500;border-radius:12px;padding:.9rem 1.2rem;min-width:100px;text-align:center;border:1px solid #3d1500;}
+.final-name{font-size:11px;color:#8a6a3a;margin-bottom:3px;letter-spacing:.06em;font-family:'Cinzel',serif;}
+.final-num{font-size:28px;font-weight:600;color:#e8c97a;font-family:'Cinzel',serif;}
+.winner-badge{display:inline-block;font-size:10px;background:#8b2500;color:#e8c97a;padding:3px 9px;border-radius:8px;margin-top:5px;font-family:'Cinzel',serif;}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+@media(max-width:480px){
+  .btn-row{flex-direction:column;}
+  .btn-row .btn{width:100%;}
+}
+</style>
+</head>
+<body>
+<div id="game">
+  <div class="hotd-header">
+    <div class="hotd-logo">HBO Original Series</div>
+    <div class="hotd-title">House of the Dragon</div>
+    <div class="hotd-subtitle">Trivia &nbsp;·&nbsp; Seasons 1 &amp; 2 &nbsp;·&nbsp; Fire &amp; Blood</div>
+    <div class="fire-line"></div>
+  </div>
+
+  <!-- HOW TO PLAY -->
+  <div id="how-box" class="how-overlay hidden">
+    <h3>How to Play</h3>
+    <ul>
+      <li>Enter 1–5 player names, pick seasons and difficulty, then press <em>Claim the Throne.</em></li>
+      <li>Each session is 10 questions with a 30-second timer.</li>
+      <li>All players answer out loud — no peeking at the answer!</li>
+      <li>Tap <em>Reveal answer</em> whenever you're ready, or the timer reveals it automatically.</li>
+      <li>Tap who got it right — individual players, All got it, or Nobody.</li>
+      <li>Most Dragon Stones after 10 questions wins. Tap <em>Play another round</em> for fresh questions.</li>
+      <li>Faction badges show which side the question relates to — Green, Black, or General.</li>
+    </ul>
+    <div style="text-align:center;margin-top:1rem;">
+      <button class="btn btn-primary" id="how-close-btn">I am ready</button>
+    </div>
+  </div>
+
+  <!-- SETUP -->
+  <div id="setup-screen">
+    <div class="dragon-card">
+      <div class="setup-label">Declare your allegiance — enter player names</div>
+      <div id="player-inputs">
+        <input class="dragon-input" id="p0" type="text" placeholder="Player 1 name" autocomplete="off" />
+        <div class="player-row hidden" id="row1">
+          <input class="dragon-input" id="p1" type="text" placeholder="Player 2 name" autocomplete="off" />
+          <button class="remove-btn" id="rm1" aria-label="Remove player 2">&#215;</button>
+        </div>
+        <div class="player-row hidden" id="row2">
+          <input class="dragon-input" id="p2" type="text" placeholder="Player 3 name" autocomplete="off" />
+          <button class="remove-btn" id="rm2" aria-label="Remove player 3">&#215;</button>
+        </div>
+        <div class="player-row hidden" id="row3">
+          <input class="dragon-input" id="p3" type="text" placeholder="Player 4 name" autocomplete="off" />
+          <button class="remove-btn" id="rm3" aria-label="Remove player 4">&#215;</button>
+        </div>
+        <div class="player-row hidden" id="row4">
+          <input class="dragon-input" id="p4" type="text" placeholder="Player 5 name" autocomplete="off" />
+          <button class="remove-btn" id="rm4" aria-label="Remove player 5">&#215;</button>
+        </div>
+      </div>
+      <button class="btn btn-add" id="add-player-btn">+ Add another player</button>
+
+      <div class="setup-label">Select season</div>
+      <div class="season-dropdown">
+        <button class="season-toggle" id="season-toggle-btn">
+          <span id="season-toggle-label">All seasons</span>
+          <span style="font-size:20px;line-height:1;color:#8b2500;">&#8964;</span>
+        </button>
+        <div class="season-panel hidden" id="season-panel">
+          <label class="season-option">
+            <input type="checkbox" id="chk-all" checked /> All seasons
+          </label>
+          <div class="season-divider"></div>
+          <label class="season-option">
+            <input type="checkbox" class="season-chk" value="1" /> Season 1
+          </label>
+          <label class="season-option">
+            <input type="checkbox" class="season-chk" value="2" /> Season 2
+          </label>
+        </div>
+      </div>
+
+      <div class="setup-label">Difficulty</div>
+      <div class="filter-row">
+        <button class="btn-diff on-easy" id="btn-easy" data-diff="easy">Easy</button>
+        <button class="btn-diff on-medium" id="btn-medium" data-diff="medium">Medium</button>
+        <button class="btn-diff on-hard" id="btn-hard" data-diff="hard">Hard</button>
+      </div>
+
+      <div style="margin-top:8px;">
+        <button class="btn btn-ghost" id="how-open-btn">&#9432; How to play</button>
+      </div>
+    </div>
+    <div style="text-align:center;">
+      <button class="btn btn-primary btn-full" id="start-btn" style="max-width:340px;font-size:15px;padding:16px 36px;letter-spacing:.08em;">&#9670; Claim the Throne &#9670;</button>
+      <div class="memo-strip">The fire is coming. Choose your side.</div>
+    </div>
+  </div>
+
+  <!-- MAIN GAME -->
+  <div id="main-screen" class="hidden">
+    <div class="scoreboard" id="scoreboard"></div>
+    <div class="dragon-card">
+      <div class="q-meta">
+        <span class="q-num" id="q-num"></span>
+        <div class="badge-row">
+          <span class="diff-badge" id="q-diff"></span>
+          <span class="q-faction" id="q-faction"></span>
+        </div>
+      </div>
+      <div class="q-text" id="q-text"></div>
+      <div class="timer-wrap">
+        <div class="timer-bar-wrap"><div class="timer-bar" id="timer-bar"></div></div>
+        <div class="timer-count" id="timer-count">30</div>
+      </div>
+      <div class="answer-area">
+        <div class="answer-label">Answer</div>
+        <div class="answer-text" id="answer-text" style="filter:blur(7px);">—</div>
+      </div>
+    </div>
+    <div class="btn-row" id="reveal-row">
+      <button class="btn btn-primary btn-full" id="reveal-btn">&#128065; Reveal answer</button>
+    </div>
+    <div id="score-row" class="hidden">
+      <div class="btn-row" id="player-score-btns"></div>
+      <div class="btn-row">
+        <button class="btn btn-both" id="all-got-btn" style="flex:1;">All got it</button>
+        <button class="btn" id="nobody-btn" style="flex:1;">Nobody</button>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-ghost btn-danger" id="restart-btn" style="font-size:12px;min-height:44px;padding:10px 14px;">&#8635; New players</button>
+      <button class="btn btn-ghost" id="new-pool-btn" style="font-size:12px;min-height:44px;padding:10px 14px;">New question pool</button>
+    </div>
+  </div>
+
+  <!-- END SCREEN -->
+  <div id="end-screen" class="hidden end-screen">
+    <div class="dragon-card">
+      <div class="end-title">The battle is decided.</div>
+      <div class="end-sub">The ravens have been sent. Here is the count...</div>
+      <div class="final-scores" id="final-scores-container"></div>
+      <div id="end-bank-msg" style="font-size:13px;color:#6b5030;margin-bottom:1rem;font-style:italic;"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="continue-btn" style="flex:1;max-width:220px;">&#9670; Play another round</button>
+        <button class="btn btn-ghost" id="end-restart-btn" style="flex:1;max-width:160px;color:#c8a06a;">New players</button>
+      </div>
+      <div class="memo-strip" style="margin-top:10px;">"Dreams did not make us kings. Dragons did." — Viserys I</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const Q=[
+  {s:1,d:'e',f:'General',q:"What are the official words of House Targaryen?",a:"Fire and Blood"},
+  {s:1,d:'e',f:'General',q:"What is the ancestral home and seat of power of House Targaryen?",a:"Dragonstone"},
+  {s:1,d:'e',f:'General',q:"What catastrophic event drove House Targaryen from Essos to Westeros?",a:"The Doom of Valyria"},
+  {s:1,d:'e',f:'General',q:"What is the name of Princess Rhaenyra Targaryen's dragon?",a:"Syrax"},
+  {s:1,d:'e',f:'General',q:"What is the name of Prince Daemon Targaryen's dragon?",a:"Caraxes — also known as the Blood Wyrm"},
+  {s:1,d:'e',f:'General',q:"Who is King Viserys I's Hand of the King at the start of the series?",a:"Ser Otto Hightower"},
+  {s:1,d:'e',f:'General',q:"Who does King Viserys marry after the death of Queen Aemma?",a:"Alicent Hightower"},
+  {s:1,d:'e',f:'General',q:"What is the nickname of the villain who occupies the Stepstones?",a:"The Crabfeeder — real name Craghas Drahar"},
+  {s:1,d:'e',f:'Blacks',q:"What is the relationship between Daemon Targaryen and Rhaenyra?",a:"Uncle and niece — they later marry each other"},
+  {s:1,d:'e',f:'General',q:"Who is known as the Sea Snake?",a:"Lord Corlys Velaryon"},
+  {s:1,d:'e',f:'General',q:"Which actress plays the younger Princess Rhaenyra Targaryen?",a:"Milly Alcock"},
+  {s:1,d:'e',f:'General',q:"Which actress plays the older Princess Rhaenyra Targaryen?",a:"Emma D'Arcy"},
+  {s:1,d:'e',f:'General',q:"Which actor plays Prince Daemon Targaryen?",a:"Matt Smith"},
+  {s:1,d:'e',f:'General',q:"Which actor plays King Viserys I Targaryen?",a:"Paddy Considine"},
+  {s:1,d:'e',f:'Greens',q:"Who is crowned king after the death of King Viserys I?",a:"Aegon II Targaryen"},
+  {s:1,d:'e',f:'General',q:"What two colors represent the rival factions in the Dance of the Dragons?",a:"Green (Hightowers) and Black (Rhaenyra's faction)"},
+  {s:1,d:'e',f:'General',q:"Which dragon is the largest and oldest in the series?",a:"Vhagar — ridden by Visenya Targaryen during Aegon's Conquest"},
+  {s:1,d:'e',f:'General',q:"What is the ruling seat of the Seven Kingdoms where the Iron Throne sits?",a:"The Red Keep, in King's Landing"},
+  {s:1,d:'m',f:'General',q:"Who beats Prince Daemon in the Heir's Tournament in Episode 1?",a:"Ser Criston Cole"},
+  {s:1,d:'m',f:'General',q:"Who is also known as the 'Queen Who Never Was'?",a:"Rhaenys Targaryen — passed over for the throne despite her claim"},
+  {s:1,d:'m',f:'General',q:"What gift does Daemon give to his teenage niece Rhaenyra?",a:"A Valyrian steel necklace"},
+  {s:1,d:'m',f:'Greens',q:"What event does Alicent disrupt by arriving in a green gown, signaling House Hightower's call to arms?",a:"Rhaenyra and Laenor Velaryon's betrothal feast"},
+  {s:1,d:'m',f:'General',q:"What is the name of Daemon's first wife, whom he murders in the Vale?",a:"Lady Rhea Royce"},
+  {s:1,d:'m',f:'General',q:"Which castle does Larys Strong burn down, killing his father and brother?",a:"Harrenhal"},
+  {s:1,d:'m',f:'Greens',q:"What toast does Prince Aemond make at the family dinner that ignites a brawl?",a:"A toast to his nephews implying they are bastards — calling them 'strong' boys"},
+  {s:1,d:'m',f:'General',q:"What were the last words of King Viserys I on his deathbed?",a:"'My love' — spoken while delirious, thinking of his first wife Aemma"},
+  {s:1,d:'m',f:'Blacks',q:"How does Princess Rhaenys disrupt King Aegon II's coronation?",a:"She bursts through the floor of the Dragonpit on the back of her dragon Meleys"},
+  {s:1,d:'m',f:'General',q:"What is the name of the Velaryon family seat?",a:"High Tide, on the island of Driftmark"},
+  {s:1,d:'m',f:'General',q:"What does King Viserys build as a hobby in the Red Keep?",a:"A scale model of Old Valyria"},
+  {s:1,d:'m',f:'General',q:"What is Larys Strong's nickname?",a:"Clubfoot"},
+  {s:1,d:'m',f:'General',q:"Which dragon does Aemond Targaryen claim after Laena Velaryon's death?",a:"Vhagar — the largest and oldest living dragon"},
+  {s:1,d:'m',f:'General',q:"How does Laena Velaryon die?",a:"She commands Vhagar to burn her alive after a failed childbirth"},
+  {s:1,d:'m',f:'General',q:"What is the name of Rhaenys Targaryen's dragon?",a:"Meleys — also called the Red Queen"},
+  {s:1,d:'m',f:'General',q:"Who composed the music for House of the Dragon?",a:"Ramin Djawadi"},
+  {s:1,d:'m',f:'General',q:"Which house controls the largest navy in Westeros?",a:"House Velaryon"},
+  {s:1,d:'m',f:'General',q:"What is the seat of House Hightower?",a:"Oldtown"},
+  {s:1,d:'m',f:'General',q:"What drink is used to ease King Viserys I's pain throughout the series?",a:"Milk of the Poppy"},
+  {s:1,d:'h',f:'General',q:"The show is set how many years before the birth of Daenerys Targaryen?",a:"172 years"},
+  {s:1,d:'h',f:'General',q:"In what location in King's Landing do children fight in underground arenas?",a:"Flea Bottom"},
+  {s:1,d:'h',f:'General',q:"What is the name of the pig mockingly given to Aemond instead of a dragon?",a:"The Pink Dread"},
+  {s:1,d:'h',f:'General',q:"Where does Laenor Velaryon secretly escape to instead of dying?",a:"Essos — with his lover Qarl Correy. His death was faked by Rhaenyra."},
+  {s:1,d:'h',f:'General',q:"Who built the Dragonpit in King's Landing?",a:"Maegor the Cruel"},
+  {s:1,d:'h',f:'General',q:"What is the name of Helaena Targaryen's dragon?",a:"Dreamfyre"},
+  {s:1,d:'h',f:'General',q:"What is the name of Jacaerys Velaryon's dragon?",a:"Vermax"},
+  {s:1,d:'h',f:'General',q:"What dragon did Aegon the Conqueror ride, and what was it also called?",a:"Balerion — also known as the Black Dread"},
+  {s:1,d:'h',f:'General',q:"What is the name of Aegon II Targaryen's dragon?",a:"Sunfyre"},
+  {s:1,d:'h',f:'General',q:"Who co-created House of the Dragon alongside George R.R. Martin?",a:"Ryan J. Condal"},
+  {s:1,d:'h',f:'General',q:"Which actress plays Queen Alicent Hightower as an adult?",a:"Olivia Cooke"},
+  {s:1,d:'h',f:'General',q:"Which actor plays Lord Corlys Velaryon?",a:"Steve Toussaint"},
+  {s:1,d:'h',f:'General',q:"What notable change was made to the Iron Throne for House of the Dragon?",a:"It was redesigned to match George R.R. Martin's books — far larger and made from thousands of swords"},
+  {s:1,d:'h',f:'General',q:"What is the name of the Valyrian steel sword Daemon Targaryen carries?",a:"Dark Sister"},
+  {s:1,d:'h',f:'General',q:"What is Mysaria's alias and what role does she play?",a:"The White Worm — she is Daemon's spy and former lover"},
+  {s:1,d:'h',f:'General',q:"Which dragon kills Lucerys Velaryon and his dragon Arrax in the Season 1 finale?",a:"Vhagar, ridden by Aemond Targaryen"},
+  {s:1,d:'h',f:'General',q:"What is the name of Ser Erryk Cargyll's twin brother?",a:"Ser Arryk Cargyll"},
+  {s:1,d:'h',f:'General',q:"Who plays the character Mysaria?",a:"Sonoya Mizuno"},
+  {s:1,d:'h',f:'General',q:"What color is the dragon Vhagar?",a:"Dark green"},
+  {s:1,d:'h',f:'General',q:"What year did House of the Dragon premiere on HBO?",a:"2022"},
+  {s:2,d:'e',f:'General',q:"What are the two assassins in Season 2 Episode 1 known as?",a:"Blood and Cheese"},
+  {s:2,d:'e',f:'Blacks',q:"Who orders the Blood and Cheese assassination attempt?",a:"Prince Daemon Targaryen — as revenge for Lucerys' death"},
+  {s:2,d:'e',f:'Greens',q:"Which of Aegon II's children is killed by Blood and Cheese?",a:"Prince Jaehaerys, his young son"},
+  {s:2,d:'e',f:'General',q:"What is the name of the Season 2 battle where Aegon II is gravely wounded?",a:"The Battle of Rook's Rest"},
+  {s:2,d:'e',f:'Greens',q:"Which dragon does Aegon II ride at the Battle of Rook's Rest?",a:"Sunfyre"},
+  {s:2,d:'e',f:'Blacks',q:"Which dragon fights at Rook's Rest for the Blacks?",a:"Meleys, ridden by Rhaenys Targaryen"},
+  {s:2,d:'e',f:'General',q:"What happens to Rhaenys Targaryen at the Battle of Rook's Rest?",a:"She and Meleys are both killed — Meleys is slain by Vhagar"},
+  {s:2,d:'e',f:'Greens',q:"Who acts as regent after Aegon II is badly wounded?",a:"Prince Aemond Targaryen"},
+  {s:2,d:'e',f:'General',q:"What phrase describes the motive behind Blood and Cheese?",a:"'A son for a son' — retribution for the death of Rhaenyra's son Lucerys"},
+  {s:2,d:'e',f:'General',q:"Which actor plays Aemond Targaryen?",a:"Ewan Mitchell"},
+  {s:2,d:'m',f:'General',q:"Who connects Daemon to Blood and Cheese?",a:"Mysaria — the White Worm — in exchange for her freedom"},
+  {s:2,d:'m',f:'General',q:"What are Blood and Cheese's real backgrounds?",a:"Blood is an ex-butcher turned gold cloak guard; Cheese is a rat-catcher who knows the castle tunnels"},
+  {s:2,d:'m',f:'Greens',q:"What happens to Helaena Targaryen after witnessing her son's murder?",a:"She falls into a deep depression and grief, becoming a shadow of herself"},
+  {s:2,d:'m',f:'Greens',q:"Why is Otto Hightower dismissed as Hand of the King in Season 2?",a:"Aegon II dismisses him after he objects to Aegon's reckless behavior following Blood and Cheese"},
+  {s:2,d:'m',f:'Blacks',q:"Where does Daemon go in Season 2 and what does he experience?",a:"He goes to Harrenhal and experiences strange visions"},
+  {s:2,d:'m',f:'General',q:"Who replaces Otto Hightower as Hand of the King?",a:"Ser Criston Cole"},
+  {s:2,d:'m',f:'General',q:"How many episodes are in Season 2?",a:"Eight episodes"},
+  {s:2,d:'m',f:'Blacks',q:"How do Lucerys' remains reach Rhaenyra after his death?",a:"They are found by fishermen in a net and brought to her at Dragonstone"},
+  {s:2,d:'m',f:'General',q:"What does Helaena say to Aemond about his fate in Season 2?",a:"She tells him 'You'll be dead' — a prophetic warning"},
+  {s:2,d:'m',f:'General',q:"What is the name of the Targaryen civil war at the center of the show?",a:"The Dance of the Dragons"},
+  {s:2,d:'h',f:'General',q:"In the books, who does Helaena name when forced to choose a child — and what does Cheese actually do?",a:"She names Maelor (her younger son) — but Cheese kills Jaehaerys instead. Maelor doesn't exist in the show."},
+  {s:2,d:'h',f:'General',q:"In Fire & Blood, what happens to Blood and Cheese after the assassination?",a:"Blood is caught within two days at the Gate of the Gods. Cheese is never found."},
+  {s:2,d:'h',f:'General',q:"What does Aegon II order in fury after failing to catch Cheese?",a:"He orders every ratcatcher in King's Landing to be hanged"},
+  {s:2,d:'h',f:'General',q:"Who plays Blood and who plays Cheese in Season 2?",a:"Blood is played by Sam C. Wilson; Cheese is played by Mark Stobbart"},
+  {s:2,d:'h',f:'General',q:"What is the name of the mysterious woman at Harrenhal linked to Daemon's visions?",a:"Alys Rivers — rumored to be a woods witch with prophetic gifts"},
+  {s:2,d:'h',f:'General',q:"What happens to Aegon II at Rook's Rest after riding Sunfyre against advice?",a:"He is severely burned and crippled"},
+  {s:2,d:'h',f:'General',q:"What book by George R.R. Martin is House of the Dragon based on?",a:"Fire & Blood"},
+  {s:2,d:'h',f:'General',q:"Who plays young Alicent Hightower in Season 1?",a:"Emily Carey"},
+  {s:2,d:'h',f:'General',q:"What happens when twin knights Ser Arryk and Ser Erryk Cargyll meet in Season 2?",a:"They mortally wound each other — Arryk infiltrates Dragonstone to kill Rhaenyra and Erryk intercepts him"},
+  {s:2,d:'h',f:'General',q:"Which actor plays Aegon II Targaryen?",a:"Tom Glynn-Carney"},
+  {s:2,d:'h',f:'General',q:"Which actor plays Jacaerys Velaryon?",a:"Harry Collett"},
+];
+
+// ─── State ───────────────────────────────────────────────
+const BATCH=10, TIMER_MAX=30;
+let seenIds=[], pool=[], current=0, scores=[], names=[];
+let timerInterval=null, timerSeconds=0, revealed=false;
+let dropdownOpen=false;
+let activeDiffs={easy:true,medium:true,hard:true};
+let activePlayerCount=1;
+
+// ─── Helpers ─────────────────────────────────────────────
+function $(id){return document.getElementById(id);}
+function show(id){$(id).classList.remove('hidden');}
+function hide(id){$(id).classList.add('hidden');}
+function isHidden(id){return $(id).classList.contains('hidden');}
+
+function getFilteredBank(){
+  const sel=[...document.querySelectorAll('.season-chk')].filter(c=>c.checked).map(c=>parseInt(c.value));
+  const dm={e:'easy',m:'medium',h:'hard'};
+  return Q.filter(q=>(sel.length===0||sel.includes(q.s))&&activeDiffs[dm[q.d]]);
+}
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function buildPool(){
+  const bank=getFilteredBank();
+  if(!bank.length){alert('No questions match your filters! Try selecting more seasons or difficulty levels.');return false;}
+  const unseen=bank.filter(q=>!seenIds.includes(Q.indexOf(q)));
+  let src=unseen.length>=BATCH?unseen:bank;
+  if(unseen.length<BATCH)seenIds=[];
+  const sh=shuffle(src);
+  pool=sh.slice(0,Math.min(BATCH,sh.length));
+  pool.forEach(q=>{const i=Q.indexOf(q);if(!seenIds.includes(i))seenIds.push(i);});
+  current=0;
+  return true;
+}
+
+// ─── Season dropdown ─────────────────────────────────────
+function updateToggleLabel(){
+  const checked=[...document.querySelectorAll('.season-chk')].filter(c=>c.checked).map(c=>c.value);
+  $('season-toggle-label').textContent=checked.length===0?'All seasons':checked.length===1?'Season '+checked[0]:'Seasons '+checked.join(' & ');
+}
+
+// ─── Player management ───────────────────────────────────
+function addPlayer(){
+  if(activePlayerCount>=5)return;
+  show('row'+activePlayerCount);
+  activePlayerCount++;
+  if(activePlayerCount>=5) hide('add-player-btn');
+}
+function removePlayer(idx){
+  hide('row'+idx);
+  $('p'+idx).value='';
+  activePlayerCount=Math.max(1,activePlayerCount-1);
+  show('add-player-btn');
+}
+
+// ─── Game flow ───────────────────────────────────────────
+function startGame(){
+  names=[];
+  ['p0','p1','p2','p3','p4'].forEach((id,i)=>{
+    const rowVisible=i===0||!isHidden('row'+i);
+    if(rowVisible){
+      const v=$(id).value.trim();
+      names.push(v||'Player '+(i+1));
+    }
+  });
+  scores=names.map(()=>0);
+  seenIds=[];
+  if(!buildPool())return;
+  hide('setup-screen');
+  show('main-screen');
+  buildScoreboard();
+  buildScoringButtons();
+  showQuestion();
+}
+
+function buildScoreboard(){
+  const sb=$('scoreboard');
+  sb.innerHTML='';
+  names.forEach((n,i)=>{
+    const card=document.createElement('div');
+    card.className='score-card';
+    card.innerHTML=`<div class="score-label">${n}</div><div class="score-val" id="sv${i}">0</div><div class="score-sub">Dragon Stones</div>`;
+    sb.appendChild(card);
+  });
+}
+
+function buildScoringButtons(){
+  const container=$('player-score-btns');
+  container.innerHTML='';
+  names.forEach((n,i)=>{
+    const btn=document.createElement('button');
+    btn.className='btn btn-success';
+    btn.style.flex='1';
+    btn.textContent=n+' got it';
+    btn.dataset.playerIdx=i;
+    container.appendChild(btn);
+  });
+  names.length>1?show('all-got-btn'):hide('all-got-btn');
+}
+
+function updateScoreUI(){
+  names.forEach((_,i)=>{const el=$('sv'+i);if(el)el.textContent=scores[i];});
+}
+
+function hardRestart(){
+  clearInterval(timerInterval);
+  hide('main-screen');hide('end-screen');hide('how-box');
+  show('setup-screen');
+  scores=[];names=[];seenIds=[];pool=[];current=0;
+}
+
+function showQuestion(){
+  if(current>=pool.length){showEnd();return;}
+  revealed=false;
+  const q=pool[current];
+  $('q-num').textContent='Question '+(current+1)+' of '+pool.length;
+  const fe=$('q-faction');
+  fe.textContent=q.f==='Blacks'?'The Blacks':q.f==='Greens'?'The Greens':'General';
+  fe.className='q-faction '+(q.f==='Blacks'?'faction-blacks':q.f==='Greens'?'faction-greens':'faction-all');
+  const de=$('q-diff');
+  de.textContent={e:'Easy',m:'Medium',h:'Hard'}[q.d];
+  de.className='diff-badge '+{e:'diff-easy',m:'diff-medium',h:'diff-hard'}[q.d];
+  $('q-text').textContent=q.q;
+  $('answer-text').textContent=q.a;
+  $('answer-text').style.filter='blur(7px)';
+  show('reveal-row');
+  hide('score-row');
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(timerInterval);timerSeconds=0;
+  const bar=$('timer-bar'), count=$('timer-count');
+  bar.style.width='100%';bar.style.background='#8b2500';count.textContent=TIMER_MAX;
+  timerInterval=setInterval(()=>{
+    timerSeconds++;
+    const rem=TIMER_MAX-timerSeconds;
+    const pct=Math.max(0,(rem/TIMER_MAX)*100);
+    bar.style.width=pct+'%';
+    count.textContent=Math.max(0,rem);
+    bar.style.background=pct<33?'#c0392b':pct<66?'#c8902a':'#8b2500';
+    if(timerSeconds>=TIMER_MAX){clearInterval(timerInterval);revealAnswer();}
+  },1000);
+}
+
+function revealAnswer(){
+  if(revealed)return;revealed=true;clearInterval(timerInterval);
+  $('answer-text').style.filter='none';
+  hide('reveal-row');show('score-row');
+}
+
+function addPoint(idx){scores[idx]++;updateScoreUI();next();}
+function addPointAll(){scores=scores.map(s=>s+1);updateScoreUI();next();}
+function noPoint(){next();}
+function next(){current++;setTimeout(()=>{if(current>=pool.length)showEnd();else showQuestion();},250);}
+
+function refreshPool(){clearInterval(timerInterval);if(buildPool())showQuestion();}
+
+function showEnd(){
+  clearInterval(timerInterval);
+  hide('main-screen');show('end-screen');
+  const container=$('final-scores-container');
+  container.innerHTML='';
+  const maxScore=Math.max(...scores);
+  const tieCount=scores.filter(s=>s===maxScore).length;
+  names.forEach((n,i)=>{
+    const div=document.createElement('div');
+    div.className='final-score';
+    const badge=scores[i]===maxScore?`<div class="winner-badge">${tieCount>1?'Tied!':'Dragonlord!'}</div>`:'';
+    div.innerHTML=`<div class="final-name">${n}</div><div class="final-num">${scores[i]}</div>${badge}`;
+    container.appendChild(div);
+  });
+  const bank=getFilteredBank();
+  const rem=Math.max(0,bank.length-seenIds.filter(id=>bank.includes(Q[id])).length);
+  $('end-bank-msg').textContent=rem>0?rem+' questions still unplayed — another round awaits.':'You have seen all questions in this category. The bank resets for next round.';
+}
+
+function continueGame(){
+  hide('end-screen');show('main-screen');
+  if(buildPool())showQuestion();
+}
+
+// ─── Single event delegation — no inline handlers ─────────
+document.addEventListener('click',function(e){
+  const t=e.target.closest('[id],[data-player-idx],[data-diff],[class*="season-option"],[class*="remove-btn"]');
+  if(!t)return;
+
+  // Season dropdown toggle
+  if(t.id==='season-toggle-btn'){
+    dropdownOpen=!dropdownOpen;
+    $('season-panel').classList.toggle('hidden',!dropdownOpen);
+    return;
+  }
+  // Close dropdown when clicking outside
+  if(!t.closest('.season-dropdown')&&dropdownOpen){
+    dropdownOpen=false;
+    $('season-panel').classList.add('hidden');
+  }
+
+  // Difficulty buttons
+  if(t.dataset&&t.dataset.diff){
+    const d=t.dataset.diff;
+    const on=!activeDiffs[d];
+    const total=Object.values({...activeDiffs,[d]:on}).filter(Boolean).length;
+    if(!on&&total===0)return;
+    activeDiffs[d]=on;
+    const clsMap={easy:'on-easy',medium:'on-medium',hard:'on-hard'};
+    on?t.classList.add(clsMap[d]):t.classList.remove(clsMap[d]);
+    return;
+  }
+
+  // Season checkboxes
+  if(t.classList.contains('season-option')||t.closest('.season-option')){
+    const opt=t.closest('.season-option');
+    if(!opt)return;
+    const cb=opt.querySelector('input[type=checkbox]');
+    if(cb&&e.target!==cb){cb.checked=!cb.checked;}
+    if(cb&&cb.id==='chk-all'){
+      document.querySelectorAll('.season-chk').forEach(c=>c.checked=false);
+    } else {
+      const anyChecked=[...document.querySelectorAll('.season-chk')].some(c=>c.checked);
+      $('chk-all').checked=!anyChecked;
+    }
+    updateToggleLabel();
+    return;
+  }
+
+  // Remove player buttons
+  if(t.classList.contains('remove-btn')){
+    const idx=parseInt(t.id.replace('rm',''));
+    removePlayer(idx);
+    return;
+  }
+
+  // Named buttons
+  switch(t.id){
+    case 'how-open-btn': $('how-box').classList.toggle('hidden'); break;
+    case 'how-close-btn': hide('how-box'); break;
+    case 'add-player-btn': addPlayer(); break;
+    case 'start-btn': startGame(); break;
+    case 'reveal-btn': revealAnswer(); break;
+    case 'all-got-btn': addPointAll(); break;
+    case 'nobody-btn': noPoint(); break;
+    case 'restart-btn':
+    case 'end-restart-btn': hardRestart(); break;
+    case 'new-pool-btn': refreshPool(); break;
+    case 'continue-btn': continueGame(); break;
+  }
+
+  // Dynamic player score buttons
+  if(t.dataset&&t.dataset.playerIdx!==undefined){
+    addPoint(parseInt(t.dataset.playerIdx));
+  }
+});
+</script>
+</body>
+</html>
